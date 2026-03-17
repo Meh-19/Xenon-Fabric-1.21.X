@@ -32,7 +32,6 @@ public class ModFlowerBlock extends PlantBlock implements SuspiciousStewIngredie
 
     private final SuspiciousStewEffectsComponent stewEffects;
 
-
     public ModFlowerBlock(
             RegistryEntry<StatusEffect> stewEffect,
             float effectLengthInSeconds,
@@ -53,22 +52,17 @@ public class ModFlowerBlock extends PlantBlock implements SuspiciousStewIngredie
             RegistryEntry<StatusEffect> effect,
             float effectLengthInSeconds
     ) {
-        return new SuspiciousStewEffectsComponent(
-                List.of(
-                        new SuspiciousStewEffectsComponent.StewEffect(
-                                effect,
-                                MathHelper.floor(effectLengthInSeconds * 20.0F)
-                        )
+        return new SuspiciousStewEffectsComponent(List.of(
+                new SuspiciousStewEffectsComponent.StewEffect(
+                        effect,
+                        MathHelper.floor(effectLengthInSeconds * 20.0F)
                 )
-        );
+        ));
     }
 
     @Override
     public VoxelShape getOutlineShape(
-            BlockState state,
-            BlockView world,
-            BlockPos pos,
-            ShapeContext context
+            BlockState state, BlockView world, BlockPos pos, ShapeContext context
     ) {
         Vec3d offset = state.getModelOffset(world, pos);
         return SHAPE.offset(offset.x, offset.y, offset.z);
@@ -79,8 +73,7 @@ public class ModFlowerBlock extends PlantBlock implements SuspiciousStewIngredie
         return this.stewEffects;
     }
 
+    // Previously returned null despite CODEC being defined above.
     @Override
-    protected MapCodec<? extends PlantBlock> getCodec() {
-        return null;
-    }
+    protected MapCodec<? extends PlantBlock> getCodec() { return CODEC; }
 }

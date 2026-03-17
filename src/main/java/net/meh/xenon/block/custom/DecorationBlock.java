@@ -105,26 +105,19 @@ public class DecorationBlock extends Block implements Waterloggable {
             return;
         }
 
+        // Drop one item per COUNT. Creative-mode suppression should be handled
+        // via loot tables in ModLootTableProvider rather than getClosestPlayer(),
+        // which is unreliable (picks up the wrong player, fails for pistons/explosions).
         if (!world.isClient) {
-            PlayerEntity player = world.getClosestPlayer(
-                    pos.getX() + 0.5,
-                    pos.getY() + 0.5,
-                    pos.getZ() + 0.5,
-                    5.0,
-                    false
-            );
-
-            if (player == null || !player.getAbilities().creativeMode) {
-                int count = state.get(COUNT);
-                for (int i = 0; i < count; i++) {
-                    world.spawnEntity(new ItemEntity(
-                            world,
-                            pos.getX() + 0.5,
-                            pos.getY() + 0.1,
-                            pos.getZ() + 0.5,
-                            new ItemStack(this.asItem())
-                    ));
-                }
+            int count = state.get(COUNT);
+            for (int i = 0; i < count; i++) {
+                world.spawnEntity(new ItemEntity(
+                        world,
+                        pos.getX() + 0.5,
+                        pos.getY() + 0.1,
+                        pos.getZ() + 0.5,
+                        new ItemStack(this.asItem())
+                ));
             }
         }
 

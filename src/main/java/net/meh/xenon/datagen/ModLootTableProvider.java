@@ -162,6 +162,9 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
 
         addDrop(ModBlocks.MAPLE_LOG);
         addDrop(ModBlocks.STRIPPED_MAPLE_LOG);
+        addDrop(ModBlocks.MYCENA_MUSHROOM_STEM);
+        addDrop(ModBlocks.STRIPPED_MYCENA_MUSHROOM_STEM);
+        addDrop(ModBlocks.MYCENA_MUSHROOM_BLOCK);
         addDrop(ModBlocks.MAPLE_WOOD);
         addDrop(ModBlocks.STRIPPED_MAPLE_WOOD);
         addDrop(ModBlocks.MAPLE_PLANKS);
@@ -177,8 +180,8 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.MAPLE_FENCE_GATE);
         addDrop(ModBlocks.MAPLE_SLAB, slabDrops(ModBlocks.MAPLE_SLAB));
 
-        addDrop(ModBlocks.RED_MAPLE_LEAVES, leavesDrops(ModBlocks.RED_MAPLE_LEAVES, ModBlocks.RUBY_BLOCK, 0.0025f)); //TODO
-        addDrop(ModBlocks.ORANGE_MAPLE_LEAVES, leavesDrops(ModBlocks.ORANGE_MAPLE_LEAVES, ModBlocks.RUBY_BLOCK, 0.0025f)); //TODO
+        addDrop(ModBlocks.RED_MAPLE_LEAVES, leavesDrops(ModBlocks.RED_MAPLE_LEAVES, ModBlocks.MAPLE_SAPLING, 0.0025f)); //TODO
+        addDrop(ModBlocks.ORANGE_MAPLE_LEAVES, leavesDrops(ModBlocks.ORANGE_MAPLE_LEAVES, ModBlocks.MAPLE_SAPLING, 0.0025f)); //TODO
 
         addDrop(ModBlocks.BLEAK_LOG);
         addDrop(ModBlocks.STRIPPED_BLEAK_LOG);
@@ -907,20 +910,23 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         dropsWithShears(ModBlocks.SOUL_STALKS);
         dropsWithShears(ModBlocks.TALL_SOUL_STALKS);
         dropsWithShears(ModBlocks.SMALL_LILY);
+        addDrop(ModBlocks.MAPLE_SAPLING);
         dropsWithShears(ModBlocks.SCULK_VINES);
-                dropsWithShears(ModBlocks.SCULK_VINES_END);
+        dropsWithShears(ModBlocks.SCULK_VINES_END);
         dropsWithShears(ModBlocks.GRIMOSS_HANG);
         dropsWithShears(ModBlocks.GRIMOSS_HANG_BOTTOM);
         dropsWithShears(ModBlocks.DAMP_MOSS_HANG);
         dropsWithShears(ModBlocks.DAMP_MOSS_HANG_BOTTOM);
-                dropsWithShears(ModBlocks.WARPED_VEIL);
-                dropsWithShears(ModBlocks.WARPED_VEIL_BOTTOM);
+        dropsWithShears(ModBlocks.WARPED_VEIL);
+        dropsWithShears(ModBlocks.WARPED_VEIL_BOTTOM);
         dropsWithShears(ModBlocks.ORANGE_MYCENA);
         dropsWithShears(ModBlocks.BEACH_GRASS);
         dropsWithShears(ModBlocks.TALL_BEACH_GRASS);
         dropsWithShears(ModBlocks.AMARYLLIS);
         dropsWithShears(ModBlocks.BRAMBLE);
         dropsWithShears(ModBlocks.TALL_BRAMBLE);
+        dropsWithShears(ModBlocks.DRIED_LEAF_LITTER);
+        dropsWithShears(ModBlocks.SHELF_FUNGUS);
     }
 
 

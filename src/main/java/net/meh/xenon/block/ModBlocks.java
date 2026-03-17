@@ -1,29 +1,47 @@
 package net.meh.xenon.block;
 
+import com.mojang.serialization.MapCodec;
 import net.meh.xenon.block.custom.*;
 import net.meh.xenon.block.custom.plants.*;
 import net.meh.xenon.block.custom.vines.*;
-import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.meh.xenon.Xenon;
 import net.minecraft.block.*;
+import net.minecraft.block.SaplingBlock;
+import net.meh.xenon.world.ModConfiguredFeatures;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.ItemGroups;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.intprovider.UniformIntProvider;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public class ModBlocks {
+
+    // Tracks every block registered through registerBlock() so ModItemGroups
+    // can add them all to creative tabs without any manual bookkeeping.
+    private static final List<ItemConvertible> REGISTERED_BLOCKS = new ArrayList<>();
+
+    /** Returns an unmodifiable view of every block registered by this class. */
+    public static List<ItemConvertible> getAll() {
+        return Collections.unmodifiableList(REGISTERED_BLOCKS);
+    }
 
     private static Block registerBlock(String name, Block block) {
         registerBlockItem(name, block);
-        return Registry.register(Registries.BLOCK, Identifier.of(Xenon.MOD_ID, name), block);
+        Block registered = Registry.register(Registries.BLOCK, Identifier.of(Xenon.MOD_ID, name), block);
+        REGISTERED_BLOCKS.add(registered);
+        return registered;
     }
 
     private static Identifier id(String name) {
-        return Identifier.of("xenon", name);
+        return Identifier.of(Xenon.MOD_ID, name);
     }
 
     private static Item registerBlockItem(String name, Block block) {
@@ -35,7 +53,7 @@ public class ModBlocks {
     }
 
 
-    //region blocks 1.4.1 and below
+    // region Blocks 1.4.1 and below
 
     public static final Block PLATINUM_BLOCK = registerBlock("platinum_block",
             new Block(BlockBuilders.metalBlock()));
@@ -66,6 +84,15 @@ public class ModBlocks {
 
     public static final Block DEEPSLATE_RUBY_ORE = registerBlock("deepslate_ruby_ore",
             new ExperienceDroppingBlock(UniformIntProvider.create(3, 7),BlockBuilders.deepslateOre()));
+
+    public static final Block MYCENA_MUSHROOM_STEM = registerBlock("mycena_mushroom_stem",
+            new PillarBlock(BlockBuilders.mushroom()));
+
+    public static final Block STRIPPED_MYCENA_MUSHROOM_STEM = registerBlock("stripped_mycena_mushroom_stem",
+            new PillarBlock(BlockBuilders.mushroom()));
+
+    public static final Block MYCENA_MUSHROOM_BLOCK = registerBlock("mycena_mushroom_block",
+            new Block(BlockBuilders.mushroom()));
 
     public static final Block MAPLE_LOG = registerBlock("maple_log",
             new PillarBlock(BlockBuilders.log()));
@@ -115,6 +142,17 @@ public class ModBlocks {
 
     public static final Block ORANGE_MAPLE_LEAVES = registerBlock("orange_maple_leaves",
             new LeavesBlock(BlockBuilders.leaves()));
+
+    public static final Block MAPLE_SAPLING = registerBlock("maple_sapling",
+            new SaplingBlock(
+                    new SaplingGenerator(
+                            "maple",
+                            java.util.Optional.empty(),
+                            java.util.Optional.of(ModConfiguredFeatures.MAPLE_TREE),
+                            java.util.Optional.empty()
+                    ),
+                    AbstractBlock.Settings.copy(net.minecraft.block.Blocks.OAK_SAPLING)
+            ));
 
     public static final Block BLEAK_LOG = registerBlock("bleak_log",
             new PillarBlock(BlockBuilders.log()));
@@ -1014,9 +1052,9 @@ public class ModBlocks {
     public static final Block NETHERITE_PILLAR = registerBlock("netherite_pillar",
             new PillarBlock(BlockBuilders.netherite()));
 
-    //</editor-fold>
+    // endregion
 
-    //<editor-fold desc="V1.2.1 Finished">
+    // region V1.2.1
     public static final Block ASHEN_SAND = registerBlock("ashen_sand",
             new FallingBlock(BlockBuilders.sand()) {
                 @Override
@@ -2333,13 +2371,14 @@ public class ModBlocks {
 
     public static final Block SALVAGING_TABLE = registerBlock("salvaging_table",
             new Block(BlockBuilders.table()));
-    //endregion\
-    //region plants, if it works don't touch it
+    // endregion
+
+    // region Plants
     public static final Block AMARYLLIS = registerBlock("amaryllis",
-            new TallOnlyPlantBlock(BlockBuilders.plants()));
+            new ModTallPlantBlock(BlockBuilders.plants()));
 
     public static final Block CATTAIL = registerBlock("cattail",
-            new TallOnlyPlantBlock(BlockBuilders.plants()));
+            new ModTallPlantBlock(BlockBuilders.plants()));
 
     public static final Block OCULUS_ORCHID = registerBlock("oculus_orchid",
             new ModFlowerBlock(StatusEffects.FIRE_RESISTANCE, 0.35F,BlockBuilders.plants()));
@@ -2397,7 +2436,7 @@ public class ModBlocks {
             "tall_hogweed", new ModTallPlantBlock(BlockBuilders.plants()));
 
     public static final Block HOGWEED = registerBlock(
-            "hogweed", new ModShortPlantBlock(BlockBuilders.plants(), () -> (TallPlantBlock) TALL_PALE_GRIMWEED));
+            "hogweed", new ModShortPlantBlock(BlockBuilders.plants(), () -> (TallPlantBlock) TALL_HOGWEED));
 
     public static final Block TALL_ORANGE_MYCENA = registerBlock(
             "tall_orange_mycena", new ModTallPlantBlock(BlockBuilders.plants()));
@@ -2436,6 +2475,11 @@ public class ModBlocks {
     public static final Block ASH = registerBlock("ash",
             new GroundCoverBlock(BlockBuilders.ash()));
 
+    public static final Block DRIED_LEAF_LITTER = registerBlock("dried_leaf_litter",
+            new RandomRotationBlock(BlockBuilders.natural()));
+
+    public static final Block SHELF_FUNGUS = registerBlock("shelf_fungus",
+            new RandomRotationBlock(BlockBuilders.naturalMushroom()));
 
     public static final Block[] PLANT_BLOCKS = {
             STICK,
@@ -2468,7 +2512,7 @@ public class ModBlocks {
 
     public static final Block DAMP_MOSS = registerBlock("damp_moss",
             new DampMossBlock(BlockBuilders.mossCover()));
-    //endregion\
+    // endregion
 
     public static void registerModBlocks() {
         Xenon.LOGGER.info("Registering Mod Blocks for " + Xenon.MOD_ID);

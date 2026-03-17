@@ -1,67 +1,50 @@
 package net.meh.xenon;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.meh.xenon.block.ModBlocks;
 import net.meh.xenon.block.custom.plants.StickPlacementHandler;
-import net.meh.xenon.config.ConfigManager;
+import net.meh.xenon.block.entity.ModBlockEntities;
+import net.meh.xenon.entity.ModEntities;
+import net.meh.xenon.entity.custom.TurkeyEntity;
 import net.meh.xenon.item.ModItemGroups;
 import net.meh.xenon.item.ModItems;
 import net.meh.xenon.network.ModPayloads;
 import net.meh.xenon.network.RocketBootsPackets;
 import net.meh.xenon.sound.ModSounds;
-import net.meh.xenon.trade.ScavengerTradeRefresher;
 import net.meh.xenon.util.RocketBootsSafety;
-import net.meh.xenon.villager.ModVillagers;
-import net.meh.xenon.world.ModConfiguredFeatures;
+import net.meh.xenon.world.feature.ModFeatures;
+import net.fabricmc.fabric.api.registry.StrippableBlockRegistry;
 import net.meh.xenon.world.gen.ModWorldGeneration;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
-import net.minecraft.world.World;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import java.util.HashMap;
-import java.util.Map;
 
 public class Xenon implements ModInitializer {
 
 	public static final String MOD_ID = "xenon";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	private static final Map<World, Long> LAST_DAY_PER_WORLD = new HashMap<>();
-
 	@Override
 	public void onInitialize() {
 		RocketBootsSafety.register();
 		ModPayloads.register();
 		RocketBootsPackets.register();
-		ModItemGroups.registerItemGroups();
+		ModItemGroups.registerModItemGroups();
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
+		ModBlockEntities.register();
 		StickPlacementHandler.register();
-		ModVillagers.registerVillagers();
 		ModSounds.registerSounds();
-		ConfigManager.load();
 		logBlockCount();
+		ModEntities.register();
+		FabricDefaultAttributeRegistry.register(ModEntities.TURKEY, TurkeyEntity.createAttributes());
+		StrippableBlockRegistry.register(ModBlocks.MAPLE_LOG,   ModBlocks.STRIPPED_MAPLE_LOG);
+		StrippableBlockRegistry.register(ModBlocks.MAPLE_WOOD,  ModBlocks.STRIPPED_MAPLE_WOOD);
+
+		ModFeatures.register();
 		ModWorldGeneration.generateModWorldGen();
-
-		ServerTickEvents.END_WORLD_TICK.register(world -> {
-			long currentDay = world.getTimeOfDay() / 24000L;
-			long lastDay = LAST_DAY_PER_WORLD.getOrDefault(world, -1L);
-
-			if (currentDay != lastDay) {
-				LAST_DAY_PER_WORLD.put(world, currentDay);
-
-				LOGGER.info(
-						"New day detected in {} (day {}) — rerolling Scavenger trades",
-						world.getRegistryKey().getValue(),
-						currentDay
-				);
-
-				ScavengerTradeRefresher.refreshTrades(world);
-			}
-		});
 	}
 
 	private static void logBlockCount() {
@@ -71,7 +54,6 @@ public class Xenon implements ModInitializer {
 					return id != null && id.getNamespace().equals(MOD_ID);
 				})
 				.count();
-
 		LOGGER.info("Xenon has registered {} blocks.", count);
 	}
 }

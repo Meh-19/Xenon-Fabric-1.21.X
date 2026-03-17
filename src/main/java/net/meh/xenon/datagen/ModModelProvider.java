@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.meh.xenon.Xenon;
 import net.meh.xenon.block.ModBlocks;
+import net.meh.xenon.item.ModItems;
 import net.minecraft.data.client.BlockStateModelGenerator;
 import net.minecraft.data.client.Models;
 import net.minecraft.block.Block;
@@ -493,6 +494,17 @@ public class ModModelProvider extends FabricModelProvider {
         registerPillar(gen, ModBlocks.SUGAR_CANE_BUNDLE);
         registerPillar(gen, ModBlocks.BAMBOO_BUNDLE);
 
+        // Maple stripped logs
+        registerPillar(gen, ModBlocks.STRIPPED_MAPLE_LOG);
+        registerPillar(gen, ModBlocks.STRIPPED_MAPLE_WOOD);
+
+        registerPillar(gen, ModBlocks.MYCENA_MUSHROOM_STEM);
+        registerPillar(gen, ModBlocks.STRIPPED_MYCENA_MUSHROOM_STEM);
+        gen.registerCubeAllModelTexturePool(ModBlocks.MYCENA_MUSHROOM_BLOCK);
+
+        // Maple sapling — cross model (same as vanilla saplings)
+        gen.registerTintableCross(ModBlocks.MAPLE_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+
         registerFixedColumn(gen, ModBlocks.SHOJI);
 
         gen.registerAmethyst(ModBlocks.WHITE_CRYSTAL);
@@ -555,28 +567,21 @@ public class ModModelProvider extends FabricModelProvider {
             gen.blockStateCollector.accept(
                     BlockStateModelGenerator.createSingletonBlockState(
                             block,
-                             Identifier.of(Xenon.MOD_ID, "block/" + Registries.BLOCK.getId(block).getPath())
+                            Identifier.of(Xenon.MOD_ID, "block/" + Registries.BLOCK.getId(block).getPath())
                     )
             );
-
-//            gen.registerItemModel(ModItems.PLATINUM_SWORD);
-//            gen.registerItemModel(ModItems.PLATINUM_PICKAXE);
-//            gen.registerItemModel(ModItems.PLATINUM_AXE);
-//            gen.registerItemModel(ModItems.PLATINUM_SHOVEL);
-//            gen.registerItemModel(ModItems.PLATINUM_HOE);
         }
 
     }
-    private void registerPillar(BlockStateModelGenerator gen, Block block) {
+    private static void registerPillar(BlockStateModelGenerator gen, Block block) {
         gen.registerAxisRotated(
                 block,
                 TexturedModel.CUBE_COLUMN,
                 TexturedModel.CUBE_COLUMN_HORIZONTAL
-
         );
     }
 
-    private void registerFixedColumn(BlockStateModelGenerator gen, Block block) {
+    private static void registerFixedColumn(BlockStateModelGenerator gen, Block block) {
         gen.registerSingleton(
                 block,
                 TexturedModel.CUBE_COLUMN
@@ -584,10 +589,31 @@ public class ModModelProvider extends FabricModelProvider {
     }
 
     @Override
-    public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-        itemModelGenerator.register(
+    public void generateItemModels(ItemModelGenerator gen) {
+        // Tools — use HANDHELD so the model renders correctly in the player's hand
+        gen.register(ModItems.PLATINUM_SWORD,    Models.HANDHELD);
+        gen.register(ModItems.PLATINUM_PICKAXE,  Models.HANDHELD);
+        gen.register(ModItems.PLATINUM_SHOVEL,   Models.HANDHELD);
+        gen.register(ModItems.PLATINUM_AXE,      Models.HANDHELD);
+        gen.register(ModItems.PLATINUM_HOE,      Models.HANDHELD);
 
-        );
+        // Armor — GENERATED gives a flat inventory icon
+        gen.register(ModItems.PLATINUM_HELMET,     Models.GENERATED);
+        gen.register(ModItems.PLATINUM_CHESTPLATE, Models.GENERATED);
+        gen.register(ModItems.PLATINUM_LEGGINGS,   Models.GENERATED);
+        gen.register(ModItems.PLATINUM_BOOTS,      Models.GENERATED);
+        gen.register(ModItems.ROCKET_BOOTS,        Models.GENERATED);
+
+        // Materials & misc items
+        gen.register(ModItems.PLATINUM,        Models.GENERATED);
+        gen.register(ModItems.RUBY,            Models.GENERATED);
+        gen.register(ModItems.BLIGHT_ESSENCE,  Models.GENERATED);
+        gen.register(ModItems.DOLOMITE_DUST,   Models.GENERATED);
+
+        // Special block items that bypass the normal block-item model path
+        gen.register(ModItems.SMALL_LILY,      Models.GENERATED);
+        gen.register(ModItems.ECHO_GLASS_ITEM, Models.GENERATED);
+        gen.register(ModItems.AQUARIUM_GLASS,  Models.GENERATED);
     }
 
 }

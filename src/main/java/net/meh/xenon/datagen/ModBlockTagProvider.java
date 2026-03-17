@@ -13,15 +13,16 @@ import java.util.concurrent.CompletableFuture;
 
 public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
-    public ModBlockTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
-        super(output, registriesFuture);
-    }
+        public ModBlockTagProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
+                super(output, registriesFuture);
+        }
 
         @Override
         protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
 
                 //region TAG BUILDERS
                 var logs = getOrCreateTagBuilder(BlockTags.LOGS);
+                var saplings = getOrCreateTagBuilder(BlockTags.SAPLINGS);
                 var logsThatBurn = getOrCreateTagBuilder(BlockTags.LOGS_THAT_BURN);
                 var planks = getOrCreateTagBuilder(BlockTags.PLANKS);
 
@@ -44,8 +45,6 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 var pressurePlates = getOrCreateTagBuilder(BlockTags.PRESSURE_PLATES);
                 var beacon = getOrCreateTagBuilder(BlockTags.BEACON_BASE_BLOCKS);
 
-                var packedSand = getOrCreateTagBuilder(BlockTags.SHOVEL_MINEABLE);
-                var coralBlocks = getOrCreateTagBuilder(BlockTags.CORAL_BLOCKS);
                 var wool = getOrCreateTagBuilder(BlockTags.WOOL);
 
                 var natural = getOrCreateTagBuilder(BlockTags.DIRT);
@@ -56,49 +55,15 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 var climbable = getOrCreateTagBuilder(BlockTags.CLIMBABLE);
 
                 for (ModBlockFamilies.StoneFamily family : ModBlockFamilies.STONES) {
-
+                        // Single pass: tag every block as pickaxe-mineable + needs-stone,
+                        // then sort into stairs/slabs/walls by block type.
                         for (Block block : family.all()) {
                                 pickaxe.add(block);
-                        }
-                        for (Block block : family.all()) {
                                 needsStone.add(block);
+                                if (block instanceof net.minecraft.block.StairsBlock) stairs.add(block);
+                                else if (block instanceof net.minecraft.block.SlabBlock)  slabs.add(block);
+                                else if (block instanceof net.minecraft.block.WallBlock)  walls.add(block);
                         }
-
-                        if (family.stairs() != null) stairs.add(family.stairs());
-                        if (family.polishedStairs() != null) stairs.add(family.polishedStairs());
-                        if (family.bricksStairs() != null) stairs.add(family.bricksStairs());
-                        if (family.tilesStairs() != null) stairs.add(family.tilesStairs());
-                        if (family.crackedBricksStairs() != null) stairs.add(family.crackedBricksStairs());
-                        if (family.mossyBricksStairs() != null) stairs.add(family.mossyBricksStairs());
-                        if (family.sandyBricksStairs() != null) stairs.add(family.sandyBricksStairs());
-                        if (family.mossyStairs() != null) stairs.add(family.mossyStairs());
-                        if (family.moltenBricksStairs() != null) stairs.add(family.moltenBricksStairs());
-                        if (family.cutStairs() != null) stairs.add(family.cutStairs());
-                        if (family.cobbledStairs() != null) stairs.add(family.cobbledStairs());
-
-                        if (family.slab() != null) slabs.add(family.slab());
-                        if (family.polishedSlab() != null) slabs.add(family.polishedSlab());
-                        if (family.bricksSlab() != null) slabs.add(family.bricksSlab());
-                        if (family.tilesSlab() != null) slabs.add(family.tilesSlab());
-                        if (family.crackedBricksSlab() != null) slabs.add(family.crackedBricksSlab());
-                        if (family.mossyBricksSlab() != null) slabs.add(family.mossyBricksSlab());
-                        if (family.sandyBricksSlab() != null) slabs.add(family.sandyBricksSlab());
-                        if (family.mossySlab() != null) slabs.add(family.mossySlab());
-                        if (family.moltenBricksSlab() != null) slabs.add(family.moltenBricksSlab());
-                        if (family.cutSlab() != null) slabs.add(family.cutSlab());
-                        if (family.cobbledSlab() != null) slabs.add(family.cobbledSlab());
-
-                        if (family.wall() != null) walls.add(family.wall());
-                        if (family.polishedWall() != null) walls.add(family.polishedWall());
-                        if (family.bricksWall() != null) walls.add(family.bricksWall());
-                        if (family.tilesWall() != null) walls.add(family.tilesWall());
-                        if (family.crackedBricksWall() != null) walls.add(family.crackedBricksWall());
-                        if (family.mossyBricksWall() != null) walls.add(family.mossyBricksWall());
-                        if (family.sandyBricksWall() != null) walls.add(family.sandyBricksWall());
-                        if (family.mossyWall() != null) walls.add(family.mossyWall());
-                        if (family.moltenBricksWall() != null) walls.add(family.moltenBricksWall());
-                        if (family.cutWall() != null) walls.add(family.cutWall());
-                        if (family.cobbledWall() != null) walls.add(family.cobbledWall());
                 }
 
                 //endregion\
@@ -301,6 +266,10 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                         ModBlocks.MAPLE_LOG,
                         ModBlocks.MAPLE_PAPER_LANTERN,
                         ModBlocks.MAPLE_PLANKS,
+                        ModBlocks.MAPLE_PLANKS_CARVED,
+                        ModBlocks.MYCENA_MUSHROOM_STEM,
+                        ModBlocks.STRIPPED_MYCENA_MUSHROOM_STEM,
+                        ModBlocks.MYCENA_MUSHROOM_BLOCK,
                         ModBlocks.MAPLE_PLANKS_CARVED,
                         ModBlocks.MAPLE_PRESSURE_PLATE,
                         ModBlocks.MAPLE_SLAB,
@@ -611,7 +580,11 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                         ModBlocks.ORANGE_MAPLE_LEAVES,
                         ModBlocks.PALM_LEAVES,
                         ModBlocks.RED_MAPLE_LEAVES,
-                        ModBlocks.WISTERIA_FLOWERS_BLUE,
+
+
+                                ModBlocks.MAPLE_SAPLING,
+
+                ModBlocks.WISTERIA_FLOWERS_BLUE,
                         ModBlocks.WISTERIA_FLOWERS_PINK,
                         ModBlocks.WISTERIA_FLOWERS_PURPLE,
                         ModBlocks.WISTERIA_FLOWERS_WHITE,
@@ -853,6 +826,9 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                         ModBlocks.LIME_FUNGAL_PLANKS,
                         ModBlocks.MAGENTA_FUNGAL_PLANKS,
                         ModBlocks.MAPLE_PLANKS,
+                        ModBlocks.MYCENA_MUSHROOM_STEM,
+                        ModBlocks.STRIPPED_MYCENA_MUSHROOM_STEM,
+                        ModBlocks.MYCENA_MUSHROOM_BLOCK,
                         ModBlocks.ORANGE_FUNGAL_PLANKS,
                         ModBlocks.PALM_PLANKS,
                         ModBlocks.PINK_FUNGAL_PLANKS,
@@ -1343,7 +1319,7 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                         ModBlocks.DEEPSLATE_PLATINUM_ORE,
                         ModBlocks.DEEPSLATE_RUBY_ORE
 
-                        );
+                );
                 //endregion\
                 //region pickaxe mineable
                 pickaxe.add(
@@ -2165,6 +2141,8 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                         ModBlocks.QUILTED_WOOL_PINK
                 );
                 //endregion\
-
+saplings.add(
+        ModBlocks.MAPLE_SAPLING
+);
         }
 }

@@ -2,9 +2,10 @@ package net.meh.xenon;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.meh.xenon.block.ModBlocks;
-import net.meh.xenon.network.RocketBootsPackets;
-import net.meh.xenon.trade.ScavengerTradeInteraction;
+import net.meh.xenon.entity.ModEntities;
+import net.meh.xenon.entity.renderer.TurkeyRenderer;
 import net.minecraft.block.Block;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
@@ -24,8 +25,10 @@ public class XenonClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        ScavengerTradeInteraction.register();
-        RocketBootsPackets.register();
+
+
+        EntityRendererRegistry.register(ModEntities.TURKEY, TurkeyRenderer::new);
+
         BlockEntityRendererFactories.register(
                 ModBlockEntities.ECHO_GLASS,
                 EchoGlassBlockEntityRenderer::new
@@ -44,6 +47,10 @@ public class XenonClient implements ClientModInitializer {
         }
         BlockRenderLayerMap.INSTANCE.putBlocks(
                 RenderLayer.getCutout(),
+
+                ModBlocks.MAPLE_SAPLING,
+                ModBlocks.SHELF_FUNGUS,
+                ModBlocks.DRIED_LEAF_LITTER,
 
                 ModBlocks.AMARYLLIS,
                 ModBlocks.CATTAIL,

@@ -10,6 +10,8 @@ import net.minecraft.world.BlockView;
 
 public class SmallDecorationBlock extends PlantBlock {
 
+    public static final MapCodec<SmallDecorationBlock> CODEC = createCodec(SmallDecorationBlock::new);
+
     private static final VoxelShape OUTLINE =
             Block.createCuboidShape(1, 0, 1, 15, 1, 15);
 
@@ -19,7 +21,7 @@ public class SmallDecorationBlock extends PlantBlock {
 
     @Override
     protected MapCodec<? extends PlantBlock> getCodec() {
-        return null;
+        return CODEC;
     }
 
     @Override

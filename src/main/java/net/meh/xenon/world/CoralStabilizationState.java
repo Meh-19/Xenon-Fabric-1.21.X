@@ -29,7 +29,8 @@ public class CoralStabilizationState extends PersistentState {
         CoralStabilizationState state = new CoralStabilizationState();
 
         int[] data = nbt.getIntArray("Positions");
-        for (int i = 0; i < data.length; i += 3) {
+        int usableLength = data.length - (data.length % 3);
+        for (int i = 0; i < usableLength; i += 3) {
             state.stabilized.add(new BlockPos(data[i], data[i + 1], data[i + 2]));
         }
 

@@ -18,6 +18,12 @@ repositories {
 			includeGroup "io.github.ladysnake"
 		}
 	}
+	maven {
+		name = "Curse Maven"
+		url = "https://cursemaven.com"
+	}
+	maven { url "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/" }
+
 	mavenCentral()
 }
 
@@ -48,6 +54,14 @@ dependencies {
 	modImplementation"io.github.ladysnake:PlayerAbilityLib:${pal_version}"
 	include "io.github.ladysnake:PlayerAbilityLib:${pal_version}"
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+	modImplementation "curse.maven:terrablender-fabric-565956:5673064"
+	modImplementation "software.bernie.geckolib:geckolib-fabric-1.21.1:4.8.3"
+	// NightConfig — required by TerraBlender, not pulled transitively via CurseMaven
+	localRuntime("com.electronwill.night-config:core:3.8.1")
+	localRuntime("com.electronwill.night-config:toml:3.8.1")
+	include("com.electronwill.night-config:core:3.8.1")
+	include("com.electronwill.night-config:toml:3.8.1")
+
 }
 
 processResources {

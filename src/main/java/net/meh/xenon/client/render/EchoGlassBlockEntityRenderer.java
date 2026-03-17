@@ -29,8 +29,8 @@ public class EchoGlassBlockEntityRenderer
             int light,
             int overlay
     ) {
-        if (!MinecraftClient.getInstance().player
-                .getMainHandStack()
+        var player = MinecraftClient.getInstance().player;
+        if (player == null || !player.getMainHandStack()
                 .isOf(net.meh.xenon.item.ModItems.ECHO_GLASS_ITEM)) {
             return;
         }

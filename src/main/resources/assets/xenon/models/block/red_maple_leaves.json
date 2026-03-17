@@ -1,6 +1,44 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "xenon:block/red_maple_leaves"
-  }
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"parent": "block/block",
+	"textures": {
+		"bushy": "xenon:block/maple_leaves_red_bushy",
+		"particle": "xenon:block/red_maple_leaves",
+		"all": "xenon:block/red_maple_leaves"
+	},
+	"elements": [
+		{
+			"from": [0, 0, 0],
+			"to": [16, 16, 16],
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#all", "cullface": "north", "tintindex": 1},
+				"east": {"uv": [0, 0, 16, 16], "texture": "#all", "cullface": "east", "tintindex": 1},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#all", "cullface": "south", "tintindex": 1},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#all", "cullface": "west", "tintindex": 1},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#all", "cullface": "up", "tintindex": 1},
+				"down": {"uv": [16, 16, 0, 0], "texture": "#all", "cullface": "down", "tintindex": 1}
+			}
+		},
+		{
+			"from": [14, -6, -7],
+			"to": [14, 22, 25],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [14.125, -8, -6.8125]},
+			"faces": {
+				"east": {"uv": [0, 0, 16, 16], "texture": "#bushy", "tintindex": 1},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#bushy", "tintindex": 1}
+			}
+		},
+		{
+			"from": [-7, -6, 2],
+			"to": [25, 22, 2],
+			"shade": false,
+			"rotation": {"angle": -22.5, "axis": "y", "origin": [-6.8125, -8, 1.875]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#bushy", "tintindex": 1},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#bushy", "tintindex": 1}
+			}
+		}
+	]
 }

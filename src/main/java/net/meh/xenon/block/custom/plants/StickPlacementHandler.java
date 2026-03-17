@@ -3,13 +3,14 @@ package net.meh.xenon.block.custom.plants;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.meh.xenon.block.ModBlocks;
 import net.minecraft.block.BlockState;
+import net.minecraft.item.ItemPlacementContext;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.item.ItemPlacementContext;
 
 public final class StickPlacementHandler {
 
@@ -25,25 +26,21 @@ public final class StickPlacementHandler {
                 return TypedActionResult.pass(stack);
             }
 
-            BlockHitResult hit = (BlockHitResult) player.raycast(5.0D, 0.0F, false);
+            // Check type BEFORE casting — previously the cast happened on the
+            // first line which would throw ClassCastException if the player
+            // was looking at an entity or the sky.
+            HitResult rawHit = player.raycast(5.0D, 0.0F, false);
 
-            if (hit.getType() != BlockHitResult.Type.BLOCK) {
+            if (rawHit.getType() != HitResult.Type.BLOCK) {
                 return TypedActionResult.pass(stack);
             }
 
+            BlockHitResult hit = (BlockHitResult) rawHit;
             BlockPos placePos = hit.getBlockPos().offset(hit.getSide());
 
             ItemPlacementContext ctx = new ItemPlacementContext(
-                    world,
-                    player,
-                    hand,
-                    stack,
-                    new BlockHitResult(
-                            hit.getPos(),
-                            hit.getSide(),
-                            placePos,
-                            false
-                    )
+                    world, player, hand, stack,
+                    new BlockHitResult(hit.getPos(), hit.getSide(), placePos, false)
             );
 
             BlockState state = ModBlocks.STICK.getPlacementState(ctx);
@@ -55,16 +52,11 @@ public final class StickPlacementHandler {
             world.setBlockState(placePos, state, 3);
 
             var soundGroup = state.getSoundGroup();
-
             world.playSound(
-                    null,
-                    placePos,
-                    soundGroup.getPlaceSound(),
-                    SoundCategory.BLOCKS,
-                    soundGroup.getVolume(),
-                    soundGroup.getPitch()
+                    null, placePos,
+                    soundGroup.getPlaceSound(), SoundCategory.BLOCKS,
+                    soundGroup.getVolume(), soundGroup.getPitch()
             );
-
 
             if (!player.getAbilities().creativeMode) {
                 stack.decrement(1);

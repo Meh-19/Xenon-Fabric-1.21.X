@@ -1,6 +1,5 @@
 package net.meh.xenon.block.custom;
 
-import net.meh.xenon.Xenon;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
@@ -31,7 +30,6 @@ public class PrismLanternBlock extends Block {
         }
 
         boolean next = !state.get(LIT);
-        Xenon.LOGGER.info("PrismLantern toggled: {} -> {}", state.get(LIT), next);
 
         world.setBlockState(pos, state.with(LIT, next), Block.NOTIFY_ALL);
         return ActionResult.CONSUME;

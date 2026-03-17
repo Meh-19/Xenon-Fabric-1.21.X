@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.meh.xenon.Xenon;
 import net.meh.xenon.block.ModBlockItem;
 import net.meh.xenon.block.ModBlocks;
+import net.meh.xenon.entity.ModEntities;
 import net.meh.xenon.item.custom.DolomiteDustItem;
 import net.meh.xenon.item.custom.RocketBootsItem;
 import net.minecraft.item.*;
@@ -12,36 +13,23 @@ import net.minecraft.registry.Registry;
 import net.minecraft.util.Identifier;
 
 public class ModItems {
-public static final Item PLATINUM = registerItem("platinum", new Item(new Item.Settings()));
+    public static final Item PLATINUM = registerItem("platinum", new Item(new Item.Settings()));
     public static final Item RUBY = registerItem("ruby", new Item(new Item.Settings()));
     public static final Item BLIGHT_ESSENCE = registerItem("blight_essence", new Item(new Item.Settings()));
 
-    public static final Item ECHO_GLASS_ITEM = Registry.register(
-            Registries.ITEM,
-            Identifier.of(Xenon.MOD_ID, "echo_glass"),
-            new ModBlockItem(ModBlocks.ECHO_GLASS, new Item.Settings())
-    );
-    public static final Item DOLOMITE_DUST = Registry.register(
-            Registries.ITEM,
-            Identifier.of("xenon", "dolomite_dust"),
-            new DolomiteDustItem(new Item.Settings())
-    );
+    public static final Item ECHO_GLASS_ITEM = registerItem("echo_glass",
+            new ModBlockItem(ModBlocks.ECHO_GLASS, new Item.Settings()));
 
-    public static final Item AQUARIUM_GLASS = Registry.register(
-            Registries.ITEM,
-            Identifier.of(Xenon.MOD_ID, "aquarium_glass"),
-            new ModBlockItem(ModBlocks.AQUARIUM_GLASS, new Item.Settings())
-    );
+    public static final Item DOLOMITE_DUST = registerItem("dolomite_dust",
+            new DolomiteDustItem(new Item.Settings()));
 
-    public static final Item SMALL_LILY =
-            Registry.register(
-                    Registries.ITEM,
-                    Identifier.of("xenon", "small_lily"),
-                    new PlaceableOnWaterItem(
-                            ModBlocks.SMALL_LILY,
-                            new Item.Settings()
-                    )
-            );
+    public static final Item AQUARIUM_GLASS = registerItem("aquarium_glass",
+            new ModBlockItem(ModBlocks.AQUARIUM_GLASS, new Item.Settings()));
+
+    // PlaceableOnWaterItem requires a special item class — kept as a named registration
+    // but now uses the shared helper for consistency.
+    public static final Item SMALL_LILY = registerItem("small_lily",
+            new PlaceableOnWaterItem(ModBlocks.SMALL_LILY, new Item.Settings()));
 
 
     public static final Item PLATINUM_SWORD = registerItem("platinum_sword",
@@ -81,9 +69,16 @@ public static final Item PLATINUM = registerItem("platinum", new Item(new Item.S
             )
     );
 
+    public static final Item TURKEY_SPAWN_EGG = registerItem("turkey_spawn_egg",
+            new SpawnEggItem(ModEntities.TURKEY,
+                    0x8B4513,  // body colour — brown
+                    0xFF0000,  // spot colour — red (wattle)
+                    new Item.Settings()));
+
+
     private static Item registerItem(String name, Item item) {
-    return Registry.register(Registries.ITEM, Identifier.of(Xenon.MOD_ID, name), item);
-}
+        return Registry.register(Registries.ITEM, Identifier.of(Xenon.MOD_ID, name), item);
+    }
 
 
     public static void registerModItems() {

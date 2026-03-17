@@ -844,5 +844,31 @@
   "block.xenon.ash": "Ash",
   "item.xenon.rocket_boots": "Rocket Boots",
   "key.xenon.rocket_jump": "Rocket Jump",
-  "category.xenon": "Xenon"
+  "category.xenon": "Xenon",
+  "advancement.xenon.root.title": "Xenon",
+  "advancement.xenon.root.description": "Discover platinum from the depths",
+
+  "advancement.xenon.find_platinum.title": "Platinum Rush",
+  "advancement.xenon.find_platinum.description": "Obtain a piece of platinum",
+
+  "advancement.xenon.find_ruby.title": "Seeing Red",
+  "advancement.xenon.find_ruby.description": "Find a ruby deep underground",
+
+  "advancement.xenon.platinum_armor.title": "Platinum Plating",
+  "advancement.xenon.platinum_armor.description": "Craft a full set of platinum armor",
+
+  "advancement.xenon.platinum_tools.title": "Full Toolkit",
+  "advancement.xenon.platinum_tools.description": "Craft every platinum tool",
+
+  "advancement.xenon.rocket_boots.title": "Lift Off!",
+  "advancement.xenon.rocket_boots.description": "Obtain a pair of rocket boots",
+
+  "advancement.xenon.coral_keeper.title": "Coral Keeper",
+  "advancement.xenon.coral_keeper.description": "Obtain dolomite dust to preserve coral",
+
+  "advancement.xenon.aquarium_glass.title": "Through the Looking Glass",
+  "advancement.xenon.aquarium_glass.description": "Create aquarium glass from echo glass",
+
+  "advancement.xenon.crystal_collector.title": "Addicted",
+  "advancement.xenon.crystal_collector.description": "Collect all seven crystal colors"
 }

@@ -5,7 +5,6 @@ import net.meh.xenon.util.CoralSupport;
 import net.meh.xenon.world.CoralStabilizationState;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemUsageContext;
@@ -110,24 +109,5 @@ public class DolomiteDustItem extends Item {
         }
 
         return ActionResult.CONSUME;
-    }
-
-
-    private static boolean isAliveCoral(Block block) {
-        return block == Blocks.BRAIN_CORAL
-                || block == Blocks.BRAIN_CORAL_FAN
-                || block == Blocks.BRAIN_CORAL_WALL_FAN
-                || block == Blocks.FIRE_CORAL
-                || block == Blocks.FIRE_CORAL_FAN
-                || block == Blocks.FIRE_CORAL_WALL_FAN
-                || block == Blocks.HORN_CORAL
-                || block == Blocks.HORN_CORAL_FAN
-                || block == Blocks.HORN_CORAL_WALL_FAN
-                || block == Blocks.TUBE_CORAL
-                || block == Blocks.TUBE_CORAL_FAN
-                || block == Blocks.TUBE_CORAL_WALL_FAN
-                || block == Blocks.BUBBLE_CORAL
-                || block == Blocks.BUBBLE_CORAL_FAN
-                || block == Blocks.BUBBLE_CORAL_WALL_FAN;
     }
 }

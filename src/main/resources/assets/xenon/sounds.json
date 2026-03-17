@@ -7,5 +7,14 @@
         "stream": false
       }
     ]
+  },
+  "entity.turkey.idle1": {
+    "sounds": ["xenon:entity/turkey/idle1"]
+  },
+  "entity.turkey.idle2": {
+    "sounds": ["xenon:entity/turkey/idle2"]
+  },
+  "entity.turkey.hurt": {
+    "sounds": ["xenon:entity/turkey/hurt"]
   }
 }
