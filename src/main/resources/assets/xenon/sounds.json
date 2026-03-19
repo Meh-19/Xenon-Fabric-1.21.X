@@ -16,5 +16,8 @@
   },
   "entity.turkey.hurt": {
     "sounds": ["xenon:entity/turkey/hurt"]
+  },
+  "entity.grizzly_bear.roar": {
+    "sounds": [ "xenon:entity/grizzly_bear/roar" ]
   }
 }

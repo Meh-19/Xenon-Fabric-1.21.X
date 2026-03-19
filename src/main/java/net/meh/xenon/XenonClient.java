@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.meh.xenon.block.ModBlocks;
 import net.meh.xenon.entity.ModEntities;
+import net.meh.xenon.entity.renderer.GrizzlyBearRenderer;
 import net.meh.xenon.entity.renderer.TurkeyRenderer;
 import net.minecraft.block.Block;
 import net.minecraft.client.render.RenderLayer;
@@ -28,6 +29,7 @@ public class XenonClient implements ClientModInitializer {
 
 
         EntityRendererRegistry.register(ModEntities.TURKEY, TurkeyRenderer::new);
+        EntityRendererRegistry.register(ModEntities.GRIZZLY_BEAR, GrizzlyBearRenderer::new);
 
         BlockEntityRendererFactories.register(
                 ModBlockEntities.ECHO_GLASS,
@@ -51,7 +53,7 @@ public class XenonClient implements ClientModInitializer {
                 ModBlocks.MAPLE_SAPLING,
                 ModBlocks.SHELF_FUNGUS,
                 ModBlocks.DRIED_LEAF_LITTER,
-
+                ModBlocks.TURKEY_SKELETON,
                 ModBlocks.AMARYLLIS,
                 ModBlocks.CATTAIL,
                 ModBlocks.OCULUS_ORCHID,

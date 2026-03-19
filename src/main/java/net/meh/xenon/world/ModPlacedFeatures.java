@@ -15,7 +15,7 @@ import java.util.List;
 
 public class ModPlacedFeatures {
 
-    // ── Ore keys ──────────────────────────────────────────────────────────────
+    public static final RegistryKey<PlacedFeature> ORANGE_MYCENA_FEATURE = key("orange_mycena_feature");
     public static final RegistryKey<PlacedFeature> LEAF_LITTER_PATCH    = key("leaf_litter_patch");
     public static final RegistryKey<PlacedFeature> SHELF_FUNGUS_CLUSTER = key("shelf_fungus_cluster");
     public static final RegistryKey<PlacedFeature> WATER_SILT_DISK      = key("water_silt_disk");
@@ -158,7 +158,7 @@ public class ModPlacedFeatures {
         context.register(PUMPKIN_PATCH, new PlacedFeature(
                 cf.getOrThrow(ModConfiguredFeatures.PUMPKIN_PATCH),
                 List.of(
-                        RarityFilterPlacementModifier.of(12),
+                        RarityFilterPlacementModifier.of(4),
                         SquarePlacementModifier.of(),
                         HeightmapPlacementModifier.of(Heightmap.Type.OCEAN_FLOOR_WG),
                         BiomePlacementModifier.of()
@@ -305,7 +305,6 @@ public class ModPlacedFeatures {
                         HeightmapPlacementModifier.of(Heightmap.Type.WORLD_SURFACE_WG),
                         BiomePlacementModifier.of()
                 )));
-
     }
 
     public static RegistryKey<PlacedFeature> key(String name) {

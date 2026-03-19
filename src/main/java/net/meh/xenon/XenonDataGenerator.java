@@ -24,6 +24,7 @@ public class XenonDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModRecipeAdvancementProvider::new);
 		pack.addProvider(ModModelProvider::new);
 		pack.addProvider(ModRegistryDataGenerator::new);
+		pack.addProvider(ModEntityTypeTagProvider::new);
 	}
 
 	@Override

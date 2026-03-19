@@ -5,8 +5,7 @@ import net.meh.xenon.Xenon;
 import net.meh.xenon.block.ModBlockItem;
 import net.meh.xenon.block.ModBlocks;
 import net.meh.xenon.entity.ModEntities;
-import net.meh.xenon.item.custom.DolomiteDustItem;
-import net.meh.xenon.item.custom.RocketBootsItem;
+import net.meh.xenon.item.custom.*;
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
@@ -71,10 +70,21 @@ public class ModItems {
 
     public static final Item TURKEY_SPAWN_EGG = registerItem("turkey_spawn_egg",
             new SpawnEggItem(ModEntities.TURKEY,
-                    0x8B4513,  // body colour — brown
-                    0xFF0000,  // spot colour — red (wattle)
+                    0xFFFFFF,  // body colour — brown
+                    0xFFFFFF,  // spot colour — red (wattle)
                     new Item.Settings()));
 
+    public static final Item GRIZZLY_SPAWN_EGG = registerItem("grizzly_spawn_egg",
+            new SpawnEggItem(ModEntities.GRIZZLY_BEAR,
+                    0xFFFFFF,  // body colour — brown
+                    0xFFFFFF,
+                    new Item.Settings()));
+
+public static final Item CAPTURE_NET = registerItem("capture_net",
+        new CaptureNetItem(new Item.Settings().maxDamage(3)));
+
+    public static final Item RAW_TURKEY    = registerItem("raw_turkey",    new RawTurkeyItem(new Item.Settings()));
+    public static final Item COOKED_TURKEY = registerItem("cooked_turkey", new CookedTurkeyItem(new Item.Settings()));
 
     private static Item registerItem(String name, Item item) {
         return Registry.register(Registries.ITEM, Identifier.of(Xenon.MOD_ID, name), item);

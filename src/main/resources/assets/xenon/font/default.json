@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type":"bitmap",
+      "file":"xenon:gui/error_red.png",
+      "ascent":7,
+      "height":7,
+      "chars":["ꑜ"]
+    }
+  ]
+}

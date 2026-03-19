@@ -1,0 +1,776 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "xenon:item/capture_net"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "xenon:item/capture_net_mob/aerbunny"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "xenon:item/capture_net_mob/aerwhale"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "xenon:item/capture_net_mob/allay"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "xenon:item/capture_net_mob/armadillo"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "xenon:item/capture_net_mob/axolotl"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "xenon:item/capture_net_mob/bat"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "xenon:item/capture_net_mob/bee"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 8
+      },
+      "model": "xenon:item/capture_net_mob/blaze"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 9
+      },
+      "model": "xenon:item/capture_net_mob/blitz"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 10
+      },
+      "model": "xenon:item/capture_net_mob/butterfly"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 11
+      },
+      "model": "xenon:item/capture_net_mob/camel"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 12
+      },
+      "model": "xenon:item/capture_net_mob/cat"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 13
+      },
+      "model": "xenon:item/capture_net_mob/cave_spider"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 14
+      },
+      "model": "xenon:item/capture_net_mob/chicken"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 15
+      },
+      "model": "xenon:item/capture_net_mob/cockatrice"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 16
+      },
+      "model": "xenon:item/capture_net_mob/cod"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 17
+      },
+      "model": "xenon:item/capture_net_mob/copper_golem"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 18
+      },
+      "model": "xenon:item/capture_net_mob/cow"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 19
+      },
+      "model": "xenon:item/capture_net_mob/crab"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 20
+      },
+      "model": "xenon:item/capture_net_mob/creeper"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 21
+      },
+      "model": "xenon:item/capture_net_mob/crocodile"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 22
+      },
+      "model": "xenon:item/capture_net_mob/dolphin"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 23
+      },
+      "model": "xenon:item/capture_net_mob/donkey"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 24
+      },
+      "model": "xenon:item/capture_net_mob/dragonfly"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 25
+      },
+      "model": "xenon:item/capture_net_mob/drowned"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 26
+      },
+      "model": "xenon:item/capture_net_mob/dust_devil"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 27
+      },
+      "model": "xenon:item/capture_net_mob/eel"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 28
+      },
+      "model": "xenon:item/capture_net_mob/elder_guardian"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 29
+      },
+      "model": "xenon:item/capture_net_mob/elder_pumpkin_spirit"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 30
+      },
+      "model": "xenon:item/capture_net_mob/enderman"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 31
+      },
+      "model": "xenon:item/capture_net_mob/endermite"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 32
+      },
+      "model": "xenon:item/capture_net_mob/evoker"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 33
+      },
+      "model": "xenon:item/capture_net_mob/fish"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 34
+      },
+      "model": "xenon:item/capture_net_mob/fox"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 35
+      },
+      "model": "xenon:item/capture_net_mob/frog"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 36
+      },
+      "model": "xenon:item/capture_net_mob/ghast"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 37
+      },
+      "model": "xenon:item/capture_net_mob/glare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 38
+      },
+      "model": "xenon:item/capture_net_mob/glow_squid"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 39
+      },
+      "model": "xenon:item/capture_net_mob/goat"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 40
+      },
+      "model": "xenon:item/capture_net_mob/grim"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 41
+      },
+      "model": "xenon:item/capture_net_mob/grizzly_bear"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 42
+      },
+      "model": "xenon:item/capture_net_mob/guardian"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 43
+      },
+      "model": "xenon:item/capture_net_mob/gullet"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 44
+      },
+      "model": "xenon:item/capture_net_mob/hoglin"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 45
+      },
+      "model": "xenon:item/capture_net_mob/horse"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 46
+      },
+      "model": "xenon:item/capture_net_mob/husk"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 47
+      },
+      "model": "xenon:item/capture_net_mob/iceologer"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 48
+      },
+      "model": "xenon:item/capture_net_mob/illusioner"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 49
+      },
+      "model": "xenon:item/capture_net_mob/imp"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 50
+      },
+      "model": "xenon:item/capture_net_mob/lasso_bandit"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 51
+      },
+      "model": "xenon:item/capture_net_mob/llama"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 52
+      },
+      "model": "xenon:item/capture_net_mob/magma_cube"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 53
+      },
+      "model": "xenon:item/capture_net_mob/mangler"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 54
+      },
+      "model": "xenon:item/capture_net_mob/mimic"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 55
+      },
+      "model": "xenon:item/capture_net_mob/mistral"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 56
+      },
+      "model": "xenon:item/capture_net_mob/mistral_devil"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 57
+      },
+      "model": "xenon:item/capture_net_mob/moa"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 58
+      },
+      "model": "xenon:item/capture_net_mob/moobloom"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 59
+      },
+      "model": "xenon:item/capture_net_mob/mooshroom"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 60
+      },
+      "model": "xenon:item/capture_net_mob/mule"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 61
+      },
+      "model": "xenon:item/capture_net_mob/mummy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 62
+      },
+      "model": "xenon:item/capture_net_mob/ocelot"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 63
+      },
+      "model": "xenon:item/capture_net_mob/panda"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 64
+      },
+      "model": "xenon:item/capture_net_mob/parrot"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 65
+      },
+      "model": "xenon:item/capture_net_mob/penguin"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 66
+      },
+      "model": "xenon:item/capture_net_mob/phantom"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 67
+      },
+      "model": "xenon:item/capture_net_mob/phyg"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 68
+      },
+      "model": "xenon:item/capture_net_mob/pig"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 69
+      },
+      "model": "xenon:item/capture_net_mob/piglin"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 70
+      },
+      "model": "xenon:item/capture_net_mob/piglin_brute"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 71
+      },
+      "model": "xenon:item/capture_net_mob/pillager"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 72
+      },
+      "model": "xenon:item/capture_net_mob/poacher"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 73
+      },
+      "model": "xenon:item/capture_net_mob/polar_bear"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 74
+      },
+      "model": "xenon:item/capture_net_mob/pufferfish"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 75
+      },
+      "model": "xenon:item/capture_net_mob/pumpkin_spirit"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 76
+      },
+      "model": "xenon:item/capture_net_mob/py"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 77
+      },
+      "model": "xenon:item/capture_net_mob/pyro_bandit"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 78
+      },
+      "model": "xenon:item/capture_net_mob/rabbit"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 79
+      },
+      "model": "xenon:item/capture_net_mob/rascal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 80
+      },
+      "model": "xenon:item/capture_net_mob/rat"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 81
+      },
+      "model": "xenon:item/capture_net_mob/ravager"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 82
+      },
+      "model": "xenon:item/capture_net_mob/salmon"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 83
+      },
+      "model": "xenon:item/capture_net_mob/scalder"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 84
+      },
+      "model": "xenon:item/capture_net_mob/scarab_army"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 85
+      },
+      "model": "xenon:item/capture_net_mob/scoria_golem"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 86
+      },
+      "model": "xenon:item/capture_net_mob/sheep"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 87
+      },
+      "model": "xenon:item/capture_net_mob/sheepuff"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 88
+      },
+      "model": "xenon:item/capture_net_mob/shulker"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 89
+      },
+      "model": "xenon:item/capture_net_mob/silverfish"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 90
+      },
+      "model": "xenon:item/capture_net_mob/skeleton"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 91
+      },
+      "model": "xenon:item/capture_net_mob/skeleton_horse"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 92
+      },
+      "model": "xenon:item/capture_net_mob/skyak"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 93
+      },
+      "model": "xenon:item/capture_net_mob/slime"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 94
+      },
+      "model": "xenon:item/capture_net_mob/snail"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 95
+      },
+      "model": "xenon:item/capture_net_mob/sniffer"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 96
+      },
+      "model": "xenon:item/capture_net_mob/songbird"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 97
+      },
+      "model": "xenon:item/capture_net_mob/spider"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 98
+      },
+      "model": "xenon:item/capture_net_mob/squid"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 99
+      },
+      "model": "xenon:item/capture_net_mob/strata_golem"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100
+      },
+      "model": "xenon:item/capture_net_mob/stray"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 101
+      },
+      "model": "xenon:item/capture_net_mob/strider"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 102
+      },
+      "model": "xenon:item/capture_net_mob/swet"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 103
+      },
+      "model": "xenon:item/capture_net_mob/tadpole"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 104
+      },
+      "model": "xenon:item/capture_net_mob/tombed"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 105
+      },
+      "model": "xenon:item/capture_net_mob/toxic_sporent"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 106
+      },
+      "model": "xenon:item/capture_net_mob/trader_llama"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 107
+      },
+      "model": "xenon:item/capture_net_mob/tropical_fish"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 108
+      },
+      "model": "xenon:item/capture_net_mob/tuff_golem"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 109
+      },
+      "model": "xenon:item/capture_net_mob/turkey"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 110
+      },
+      "model": "xenon:item/capture_net_mob/turtle"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 111
+      },
+      "model": "xenon:item/capture_net_mob/unknown"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 112
+      },
+      "model": "xenon:item/capture_net_mob/vex"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 113
+      },
+      "model": "xenon:item/capture_net_mob/villager"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 114
+      },
+      "model": "xenon:item/capture_net_mob/vindicator"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 115
+      },
+      "model": "xenon:item/capture_net_mob/wandering_trader"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 116
+      },
+      "model": "xenon:item/capture_net_mob/warden"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 117
+      },
+      "model": "xenon:item/capture_net_mob/witch"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 118
+      },
+      "model": "xenon:item/capture_net_mob/wither_skeleton"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 119
+      },
+      "model": "xenon:item/capture_net_mob/wolf"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 120
+      },
+      "model": "xenon:item/capture_net_mob/wraith"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 121
+      },
+      "model": "xenon:item/capture_net_mob/zebra"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 122
+      },
+      "model": "xenon:item/capture_net_mob/zephyr"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 123
+      },
+      "model": "xenon:item/capture_net_mob/zoglin"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 124
+      },
+      "model": "xenon:item/capture_net_mob/zombie"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 125
+      },
+      "model": "xenon:item/capture_net_mob/zombie_horse"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 126
+      },
+      "model": "xenon:item/capture_net_mob/zombie_villager"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 127
+      },
+      "model": "xenon:item/capture_net_mob/zombified_piglin"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 999
+      },
+      "model": "xenon:item/capture_net_filled"
+    }
+  ]
+}

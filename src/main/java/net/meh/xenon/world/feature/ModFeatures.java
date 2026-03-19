@@ -8,10 +8,25 @@ import net.minecraft.world.gen.feature.Feature;
 
 public final class ModFeatures {
 
+    public static final Feature<MapleTreeFeatureConfig> ORANGE_MYCENA_FEATURE =
+            Registry.register(Registries.FEATURE,
+                    Identifier.of(Xenon.MOD_ID, "orange_mycena_feature"),
+                    new OrangeMycenaFeature());
+
+    public static final Feature<MapleTreeFeatureConfig> MYCENA_PATCH =
+            Registry.register(Registries.FEATURE,
+                    Identifier.of(Xenon.MOD_ID, "mycena_patch"),
+                    new MycenaPatchFeature());
+
     public static final Feature<MapleTreeFeatureConfig> MAPLE_TREE =
             Registry.register(Registries.FEATURE,
                     Identifier.of(Xenon.MOD_ID, "maple_tree"),
                     new MapleTreeFeature());
+
+    public static final Feature<FirTreeFeatureConfig> FIR_TREE =
+            Registry.register(Registries.FEATURE,
+                    Identifier.of(Xenon.MOD_ID, "fir_tree"),
+                    new FirTreeFeature());
 
     public static final Feature<MapleTreeFeatureConfig> MAPLE_BUSH =
             Registry.register(Registries.FEATURE,

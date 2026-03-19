@@ -85,15 +85,6 @@ public class ModBlocks {
     public static final Block DEEPSLATE_RUBY_ORE = registerBlock("deepslate_ruby_ore",
             new ExperienceDroppingBlock(UniformIntProvider.create(3, 7),BlockBuilders.deepslateOre()));
 
-    public static final Block MYCENA_MUSHROOM_STEM = registerBlock("mycena_mushroom_stem",
-            new PillarBlock(BlockBuilders.mushroom()));
-
-    public static final Block STRIPPED_MYCENA_MUSHROOM_STEM = registerBlock("stripped_mycena_mushroom_stem",
-            new PillarBlock(BlockBuilders.mushroom()));
-
-    public static final Block MYCENA_MUSHROOM_BLOCK = registerBlock("mycena_mushroom_block",
-            new Block(BlockBuilders.mushroom()));
-
     public static final Block MAPLE_LOG = registerBlock("maple_log",
             new PillarBlock(BlockBuilders.log()));
 
@@ -2371,6 +2362,19 @@ public class ModBlocks {
 
     public static final Block SALVAGING_TABLE = registerBlock("salvaging_table",
             new Block(BlockBuilders.table()));
+
+    public static final Block MYCENA_MUSHROOM_STEM = registerBlock("mycena_mushroom_stem",
+            new PillarBlock(BlockBuilders.mushroom()));
+
+    public static final Block STRIPPED_MYCENA_MUSHROOM_STEM = registerBlock("stripped_mycena_mushroom_stem",
+            new PillarBlock(BlockBuilders.mushroom()));
+
+    public static final Block MYCENA_MUSHROOM_BLOCK = registerBlock("mycena_mushroom_block",
+            new Block(BlockBuilders.mushroom()));
+
+    public static final Block RAW_TURKEY_BLOCK = registerBlock("raw_turkey_block",    new RawTurkeyMeatBlock(BlockBuilders.turkey()));
+    public static final Block COOKED_TURKEY_BLOCK = registerBlock("cooked_turkey_block", new CookedTurkeyMeatBlock(BlockBuilders.turkey()));
+    public static final Block TURKEY_SKELETON = registerBlock("turkey_skeleton", new TurkeySkeletonBlock(BlockBuilders.turkeySkeleton()));
     // endregion
 
     // region Plants
@@ -2439,10 +2443,10 @@ public class ModBlocks {
             "hogweed", new ModShortPlantBlock(BlockBuilders.plants(), () -> (TallPlantBlock) TALL_HOGWEED));
 
     public static final Block TALL_ORANGE_MYCENA = registerBlock(
-            "tall_orange_mycena", new ModTallPlantBlock(BlockBuilders.plants()));
+            "tall_orange_mycena", new TallOrangeMycenaBlock(BlockBuilders.plants()));
 
     public static final Block ORANGE_MYCENA = registerBlock(
-            "orange_mycena", new ModShortPlantBlock(BlockBuilders.plants(), () -> (TallPlantBlock) TALL_ORANGE_MYCENA));
+            "orange_mycena", new OrangeMycenaBlock(BlockBuilders.plants()));
 
     public static final Block TALL_SOUL_STALKS = registerBlock(
             "tall_soul_stalks", new ModTallPlantBlock(BlockBuilders.plants()));
@@ -2452,6 +2456,21 @@ public class ModBlocks {
 
     public static final Block CLOVER = registerBlock(
             "clover", new SmallDecorationBlock(BlockBuilders.plants()));
+
+    public static final Block BLUE_AUBRIETA = registerBlock(
+            "blue_aubrieta", new SmallDecorationBlock(BlockBuilders.plants()));
+
+    public static final Block PINK_AUBRIETA = registerBlock(
+            "pink_aubrieta", new SmallDecorationBlock(BlockBuilders.plants()));
+
+    public static final Block PURPLE_AUBRIETA = registerBlock(
+            "purple_aubrieta", new SmallDecorationBlock(BlockBuilders.plants()));
+
+    public static final Block WHITE_AUBRIETA = registerBlock(
+            "white_aubrieta", new SmallDecorationBlock(BlockBuilders.plants()));
+
+    public static final Block RED_AUBRIETA = registerBlock(
+            "red_aubrieta", new SmallDecorationBlock(BlockBuilders.plants()));
 
     public static final Block STICK = registerBlock(
             "stick", new PlacedStickBlock(BlockBuilders.stickPlaceable()));

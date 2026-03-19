@@ -12,6 +12,7 @@ public final class ModSounds {
     public static final SoundEvent TURKEY_IDLE_1 = register("entity.turkey.idle1");
     public static final SoundEvent TURKEY_IDLE_2 = register("entity.turkey.idle2");
     public static final SoundEvent TURKEY_HURT   = register("entity.turkey.hurt");
+    public static final SoundEvent GRIZZLY_BEAR_ROAR   = register("entity.grizzly_bear.roar");
 
     private static SoundEvent register(String name) {
         Identifier id = Identifier.of(Xenon.MOD_ID, name);

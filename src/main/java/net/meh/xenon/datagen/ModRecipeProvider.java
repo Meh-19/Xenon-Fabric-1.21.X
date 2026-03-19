@@ -56,11 +56,39 @@ public class ModRecipeProvider extends FabricRecipeProvider {
         generateToolRecipes(exporter);
         generateArmorRecipes(exporter);
         generateWoodRecipes(exporter);
+        generateFoodRecipes(exporter); // ← ADD THIS
     }
 
-    // ═══════════════════════════════════════════════════════════════════════
-    // STONE FAMILIES (existing logic, unchanged)
-    // ═══════════════════════════════════════════════════════════════════════
+    private void generateFoodRecipes(RecipeExporter exporter) {
+        offerFoodCooking(exporter, ModItems.RAW_TURKEY, ModItems.COOKED_TURKEY, 0.35f, "turkey");
+    }
+
+    private void offerFoodCooking(
+            RecipeExporter exporter,
+            ItemConvertible input, Item output,
+            float xp, String group
+    ) {
+        String inputPath  = Registries.ITEM.getId(input.asItem()).getPath();
+        String outputPath = Registries.ITEM.getId(output).getPath();
+
+        CookingRecipeJsonBuilder.createSmelting(
+                        Ingredient.ofItems(input), RecipeCategory.FOOD, output, xp, 200)
+                .group(group)
+                .criterion("has_raw", conditionsFromItem(input))
+                .offerTo(exporter, modId(outputPath + "_from_smelting_" + inputPath));
+
+        CookingRecipeJsonBuilder.createSmoking(
+                        Ingredient.ofItems(input), RecipeCategory.FOOD, output, xp, 100)
+                .group(group)
+                .criterion("has_raw", conditionsFromItem(input))
+                .offerTo(exporter, modId(outputPath + "_from_smoking_" + inputPath));
+
+        CookingRecipeJsonBuilder.createCampfireCooking(
+                        Ingredient.ofItems(input), RecipeCategory.FOOD, output, xp, 600)
+                .group(group)
+                .criterion("has_raw", conditionsFromItem(input))
+                .offerTo(exporter, modId(outputPath + "_from_campfire_" + inputPath));
+    }
 
     private void generateStoneRecipes(RecipeExporter exporter) {
         for (var family : ModBlockFamilies.STONES) {
@@ -427,4 +455,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 .criterion("has_base", conditionsFromItem(base))
                 .offerTo(exporter);
     }
+
+
 }

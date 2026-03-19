@@ -3,6 +3,7 @@ package net.meh.xenon.entity;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.meh.xenon.Xenon;
+import net.meh.xenon.entity.custom.GrizzlyBearEntity;
 import net.meh.xenon.entity.custom.TurkeyEntity;
 import net.meh.xenon.world.ModBiomes;
 import net.minecraft.entity.EntityType;
@@ -22,6 +23,14 @@ public class ModEntities {
             Identifier.of(Xenon.MOD_ID, "turkey"),
             EntityType.Builder.<TurkeyEntity>create(TurkeyEntity::new, SpawnGroup.CREATURE)
                     .dimensions(0.6F, 0.9F)   // width, height — adjust to your model
+                    .build()
+    );
+
+    public static final EntityType<GrizzlyBearEntity> GRIZZLY_BEAR = Registry.register(
+            Registries.ENTITY_TYPE,
+            Identifier.of(Xenon.MOD_ID, "grizzly_bear"),
+            EntityType.Builder.<GrizzlyBearEntity>create(GrizzlyBearEntity::new, SpawnGroup.CREATURE)
+                    .dimensions(1.4F, 1.4F)
                     .build()
     );
 

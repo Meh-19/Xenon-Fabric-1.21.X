@@ -180,8 +180,8 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.MAPLE_FENCE_GATE);
         addDrop(ModBlocks.MAPLE_SLAB, slabDrops(ModBlocks.MAPLE_SLAB));
 
-        addDrop(ModBlocks.RED_MAPLE_LEAVES, leavesDrops(ModBlocks.RED_MAPLE_LEAVES, ModBlocks.MAPLE_SAPLING, 0.0025f)); //TODO
-        addDrop(ModBlocks.ORANGE_MAPLE_LEAVES, leavesDrops(ModBlocks.ORANGE_MAPLE_LEAVES, ModBlocks.MAPLE_SAPLING, 0.0025f)); //TODO
+        addDrop(ModBlocks.RED_MAPLE_LEAVES, leavesDrops(ModBlocks.RED_MAPLE_LEAVES, ModBlocks.MAPLE_SAPLING, 0.05f)); //TODO
+        addDrop(ModBlocks.ORANGE_MAPLE_LEAVES, leavesDrops(ModBlocks.ORANGE_MAPLE_LEAVES, ModBlocks.MAPLE_SAPLING, 0.05f)); //TODO
 
         addDrop(ModBlocks.BLEAK_LOG);
         addDrop(ModBlocks.STRIPPED_BLEAK_LOG);

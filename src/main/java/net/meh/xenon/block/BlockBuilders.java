@@ -515,5 +515,21 @@ public final class BlockBuilders {
                 .pistonBehavior(PistonBehavior.DESTROY);
     }
 
+    public static AbstractBlock.Settings turkey() {
+        return AbstractBlock.Settings.create()
+       .noCollision()
+                .strength(0.3F)
+                .sounds(BlockSoundGroup.STONE)
+                .pistonBehavior(PistonBehavior.DESTROY);
+    }
+
+    public static AbstractBlock.Settings turkeySkeleton() {
+        return AbstractBlock.Settings.create()
+                .noCollision()
+                .breakInstantly()
+                .sounds(BlockSoundGroup.BONE)
+                .pistonBehavior(PistonBehavior.DESTROY);
+    }
+
     // endregion
 }

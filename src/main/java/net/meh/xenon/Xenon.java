@@ -6,7 +6,9 @@ import net.meh.xenon.block.ModBlocks;
 import net.meh.xenon.block.custom.plants.StickPlacementHandler;
 import net.meh.xenon.block.entity.ModBlockEntities;
 import net.meh.xenon.entity.ModEntities;
+import net.meh.xenon.entity.custom.GrizzlyBearEntity;
 import net.meh.xenon.entity.custom.TurkeyEntity;
+import net.meh.xenon.event.CaptureNetEventHandler;
 import net.meh.xenon.item.ModItemGroups;
 import net.meh.xenon.item.ModItems;
 import net.meh.xenon.network.ModPayloads;
@@ -28,6 +30,7 @@ public class Xenon implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		CaptureNetEventHandler.register();
 		RocketBootsSafety.register();
 		ModPayloads.register();
 		RocketBootsPackets.register();
@@ -40,6 +43,7 @@ public class Xenon implements ModInitializer {
 		logBlockCount();
 		ModEntities.register();
 		FabricDefaultAttributeRegistry.register(ModEntities.TURKEY, TurkeyEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(ModEntities.GRIZZLY_BEAR, GrizzlyBearEntity.createAttributes());
 		StrippableBlockRegistry.register(ModBlocks.MAPLE_LOG,   ModBlocks.STRIPPED_MAPLE_LOG);
 		StrippableBlockRegistry.register(ModBlocks.MAPLE_WOOD,  ModBlocks.STRIPPED_MAPLE_WOOD);
 

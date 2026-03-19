@@ -2,6 +2,7 @@ package net.meh.xenon.world;
 
 import net.meh.xenon.Xenon;
 import net.meh.xenon.block.ModBlocks;
+import net.meh.xenon.world.feature.FirTreeFeatureConfig;
 import net.meh.xenon.world.feature.MapleTreeFeatureConfig;
 import net.meh.xenon.world.feature.ModFeatures;
 import net.meh.xenon.world.feature.StoneMoundFeature;
@@ -29,7 +30,7 @@ public class ModConfiguredFeatures {
     public static final RegistryKey<ConfiguredFeature<?, ?>> RUBY_ORE_KEY     = key("ruby_ore");
     public static final RegistryKey<ConfiguredFeature<?, ?>> SLATE_SHEET      = key("slate_sheet");
 
-    // ── Maple trees ───────────────────────────────────────────────────────────
+    public static final RegistryKey<ConfiguredFeature<?, ?>> FIR_TREE       = key("fir_tree");
 
     public static final RegistryKey<ConfiguredFeature<?, ?>> MAPLE_TREE       = key("maple_tree");
     public static final RegistryKey<ConfiguredFeature<?, ?>> MAPLE_BUSH       = key("maple_bush");
@@ -63,9 +64,7 @@ public class ModConfiguredFeatures {
     public static final RegistryKey<ConfiguredFeature<?, ?>> SURFACE_PATCH = key("surface_patch");
     public static final RegistryKey<ConfiguredFeature<?, ?>> DRY_GRASS_PATCH       = key("dry_grass_patch");
     public static final RegistryKey<ConfiguredFeature<?, ?>> WATER_SILT_DISK       = key("water_silt_disk");
-    // ── Placeholder features (add blocks first, then uncomment) ──────────────
-    // public static final RegistryKey<ConfiguredFeature<?, ?>> SHELF_FUNGUS_PATCH = key("shelf_fungus_patch");
-    // public static final RegistryKey<ConfiguredFeature<?, ?>> DRY_LEAF_LITTER    = key("dry_leaf_litter");
+
 
     // ── Bootstrap ─────────────────────────────────────────────────────────────
 
@@ -73,8 +72,10 @@ public class ModConfiguredFeatures {
         RuleTest stone     = new TagMatchRuleTest(BlockTags.STONE_ORE_REPLACEABLES);
         RuleTest deepslate = new TagMatchRuleTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
 
-        // ── Ores ─────────────────────────────────────────────────────────────
-// Replace both register() calls at the top of bootstrap()
+
+        context.register(MYCENA_PATCH, new ConfiguredFeature<>(
+                ModFeatures.MYCENA_PATCH, new MapleTreeFeatureConfig()));
+
         context.register(PLATINUM_ORE_KEY, new ConfiguredFeature<>(Feature.ORE, new OreFeatureConfig(List.of(
                 OreFeatureConfig.createTarget(stone,     ModBlocks.PLATINUM_ORE.getDefaultState()),
                 OreFeatureConfig.createTarget(deepslate, ModBlocks.DEEPSLATE_PLATINUM_ORE.getDefaultState())), 4, 0.0F)));
@@ -90,22 +91,13 @@ public class ModConfiguredFeatures {
         context.register(MAPLE_TREE, new ConfiguredFeature<>(ModFeatures.MAPLE_TREE, new MapleTreeFeatureConfig()));
         context.register(MAPLE_BUSH, new ConfiguredFeature<>(ModFeatures.MAPLE_BUSH, new MapleTreeFeatureConfig()));
 
+        context.register(FIR_TREE, new ConfiguredFeature<>(ModFeatures.FIR_TREE, new FirTreeFeatureConfig()));
 
         // Clover — dense ground cover
         context.register(CLOVER_PATCH, new ConfiguredFeature<>(Feature.RANDOM_PATCH,
                 new RandomPatchFeatureConfig(64, 9, 0,
                         PlacedFeatures.createEntry(Feature.SIMPLE_BLOCK,
                                 new SimpleBlockFeatureConfig(BlockStateProvider.of(ModBlocks.CLOVER))))));
-
-        context.register(MYCENA_PATCH, new ConfiguredFeature<>(Feature.RANDOM_PATCH,
-                new RandomPatchFeatureConfig(24, 4, 0,
-                        PlacedFeatures.createEntry(Feature.SIMPLE_BLOCK,
-                                new SimpleBlockFeatureConfig(
-                                        new WeightedBlockStateProvider(
-                                                DataPool.<BlockState>builder()
-                                                        .add(ModBlocks.ORANGE_MYCENA.getDefaultState(),      2)
-                                                        .add(ModBlocks.TALL_ORANGE_MYCENA.getDefaultState(), 1)
-                                                        .build()))))));
 
         // Short grass — scattered across the forest floor
         context.register(SHORT_GRASS_PATCH, new ConfiguredFeature<>(Feature.RANDOM_PATCH,
